@@ -77,8 +77,7 @@ fun PadStudioScreen(
     var showSettingsModal by remember { mutableStateOf(false) }
     var lastHitLabel by remember { mutableStateOf("48 kHz · 16-bit PCM") }
 
-    val topPads = pads.take(3)
-    val mainPads = pads.drop(3).take(6)
+    val mainPads = pads.take(6)
 
     Box(
         modifier = Modifier
@@ -210,32 +209,7 @@ fun PadStudioScreen(
 
             Spacer(modifier = Modifier.height(10.dp))
 
-            // Fila superior de 3 pads slim (como los sub-pads superiores del controlador)
-            if (topPads.size == 3) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(54.dp),
-                    horizontalArrangement = Arrangement.spacedBy(10.dp)
-                ) {
-                    topPads.forEach { pad ->
-                        RubberPad(
-                            pad = pad,
-                            isSlim = true,
-                            modifier = Modifier
-                                .weight(1f)
-                                .fillMaxHeight(),
-                            onHit = { vel ->
-                                lastHitLabel = pad.label
-                                onPadHit(pad, vel)
-                            }
-                        )
-                    }
-                }
-                Spacer(modifier = Modifier.height(10.dp))
-            }
-
-            // Matriz principal de 6 pads de goma mate (3 columnas x 2 filas)
+            // Matriz limpia de 6 pads minimalistas (3 columnas x 2 filas)
             val rows = mainPads.chunked(3)
             Column(
                 modifier = Modifier

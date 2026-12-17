@@ -58,15 +58,12 @@ class StudioAudioEngine(
 
     fun presetsCatalog(): Map<KitPreset, List<PadConfig>> = mapOf(
         KitPreset.BOMBO_LEGUERO to listOf(
-            PadConfig(0, "Parche", "Centro cuero", "leguero_parche", 0xFF38BDF8),
-            PadConfig(1, "Grave", "Tronco ceibo", "leguero_grave", 0xFF6366F1),
-            PadConfig(2, "Aro", "Madera dura", "leguero_aro", 0xFFF59E0B),
-            PadConfig(3, "Chacarera", "Apagado / snap", "leguero_choke", 0xFF10B981),
-            PadConfig(4, "Parche Agudo", "Tensión alta", "leguero_parche", 0xFF38BDF8, pitchSemitones = 3.5f),
-            PadConfig(5, "Aro Grave", "Borde profundo", "leguero_aro", 0xFFF59E0B, pitchSemitones = -4f),
-            PadConfig(6, "Chasquido", "Golpe seco", "leguero_choke", 0xFF10B981, pitchSemitones = 2f),
-            PadConfig(7, "Sub Ceibo", "Profundidad", "leguero_grave", 0xFF6366F1, pitchSemitones = -3f),
-            PadConfig(8, "Redoble", "Doble golpe", "leguero_parche", 0xFFA855F7, pitchSemitones = 1.5f)
+            PadConfig(0, "Parche", "Golpe cuero", "leguero_parche", 0xFF38BDF8),
+            PadConfig(1, "Aro Grave", "Aro cuerpo", "leguero_grave", 0xFF6366F1),
+            PadConfig(2, "Aro Agudo", "Aro borde", "leguero_aro", 0xFFF59E0B),
+            PadConfig(3, "Parche Grave", "Cuero profundo", "leguero_parche", 0xFF38BDF8, pitchSemitones = -2.5f),
+            PadConfig(4, "Aro Medio", "Aro neutro", "leguero_aro", 0xFF10B981, pitchSemitones = -1.5f),
+            PadConfig(5, "Aro Brillo", "Aro agudo", "leguero_aro", 0xFFF43F5E, pitchSemitones = 2.5f)
         ),
         KitPreset.CAJON_PERUANO to listOf(
             PadConfig(0, "Grave Centro", "Sub madera", "cajon_grave", 0xFF6366F1),
